@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Danny Qusyairy portfolio</title>
+<meta name="claude:search" content="A bold personal portfolio website for an IT student and aspiring UI/UX and digital media designer. Visitors see a bright blue gradient hero with a cut-out portrait and a giant name, a scrolling strip of tool logos, an about section with counters, competency cards, a featured VR final year project built for Meta Quest with a walkthrough video and an APK download link, an expandable list of photography, 3D, video, graphic design and development work with hover previews and a lightbox, filterable skills, a journey timeline and a contact section. Electric blue gradients with white and black, agency-style design with a loading counter, custom cursor, magnetic buttons and optional interface sounds. Also called a personal site, résumé website or creative portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--or:#2b59ff;--or2:#22b8ff;--deep:#0a1a78;--grad:linear-gradient(120deg,#2b59ff,#22b8ff);--ink:#0e0e0e;--paper:#fff;--grey:#f3f1ee;--mute:#6a6763;--line:#e6e2dd}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px;background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;font-weight:400;line-height:.95}
+.disp{font-family:Anton,"Arial Narrow",Impact,sans-serif;text-transform:uppercase;letter-spacing:.005em}
+h2.disp{font-size:clamp(40px,6.4vw,88px)}
+h2 em{font-style:normal;color:var(--or);background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+a{color:inherit}
+img{max-width:100%}
+button{font:inherit;color:inherit}
+.band{padding-block:clamp(56px,8vw,120px);padding-inline:max(4vw,16px)}
+.wrap{max-width:1280px;margin:auto}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;margin-bottom:18px}
+.tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--or)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:0;cursor:pointer;background:var(--ink);color:#fff;white-space:nowrap;transition:background .2s}
+.btn.light{background:#fff;color:var(--ink)}
+.btn.or{background:var(--or);color:#fff}
+.btn:hover{background:var(--grad);color:#fff}
+.btn.or:hover{background:var(--ink)}
+.btn .ar{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#ffffff26;transition:transform .3s}
+.btn.light .ar{background:var(--grey)}
+.btn:hover .ar{transform:rotate(45deg)}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+
+/* preloader */
+#pre{position:fixed;inset:0;z-index:100;background:var(--ink);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:max(4vw,16px);transition:transform .9s cubic-bezier(.7,0,.2,1);animation:preOut .9s 5s forwards}
+#pre .n{font:clamp(90px,22vw,300px)/.8 Anton,Impact,sans-serif}
+#pre .bar{height:4px;background:#ffffff22;margin-top:24px}
+#pre .bar i{display:block;height:100%;width:0;background:var(--grad);transition:width .3s}
+#pre .who{display:flex;justify-content:space-between;font-size:15px;margin-top:14px;opacity:.8}
+body.ready #pre{transform:translateY(-100%)}
+@keyframes preOut{to{transform:translateY(-100%)}}
+
+/* cursor */
+#cur,#ring{position:fixed;left:0;top:0;pointer-events:none;z-index:90;border-radius:50%;display:none;opacity:0;transition:opacity .3s}
+body.moved #cur,body.moved #ring{opacity:1}
+#cur{width:8px;height:8px;margin:-4px 0 0 -4px;background:var(--or)}
+#ring{width:38px;height:38px;margin:-19px 0 0 -19px;border:1.5px solid var(--or);place-items:center;font-size:12px;font-weight:700;color:#fff;transition:width .25s,height .25s,margin .25s,background .25s,scale .25s}
+#ring.big{width:84px;height:84px;margin:-42px 0 0 -42px;background:var(--grad)}
+@media(pointer:fine){#cur{display:block}#ring{display:grid}}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:24px;padding:18px max(4vw,16px);color:#fff;transition:background .3s,color .3s,box-shadow .3s}
+nav.solid{background:#fffffff0;color:var(--ink);box-shadow:0 1px 0 var(--line);backdrop-filter:blur(10px)}
+.logo{font-weight:800;font-size:24px;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
+.logo sup{font-size:13px}
+nav ul{display:flex;gap:36px;list-style:none;margin:0 auto;padding:0;font-size:18px;font-weight:600}
+nav ul a{text-decoration:none;position:relative}
+nav ul a::after{content:"";position:absolute;left:0;right:100%;bottom:-5px;height:2px;background:currentColor;transition:right .3s}
+nav ul a:hover::after{right:0}
+nav:not(.solid) .logo,nav:not(.solid) ul a{text-shadow:0 1px 12px #0a1a7866}
+#menuBtn{width:54px;height:54px;border-radius:50%;border:0;background:#ffffff26;cursor:pointer;display:grid;place-content:center;gap:5px;margin-left:auto}
+nav.solid #menuBtn{background:var(--grey)}
+#menuBtn i{display:block;width:22px;height:2.5px;background:currentColor;transition:transform .3s}
+body.menu #menuBtn i:first-child{transform:translateY(3.5px) rotate(45deg)}
+body.menu #menuBtn i:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+@media(max-width:860px){nav ul{display:none}}
+#menu{position:fixed;inset:0;z-index:15;background:linear-gradient(150deg,var(--deep),var(--or) 55%,var(--or2));color:#fff;display:flex;flex-direction:column;justify-content:center;padding:90px max(4vw,16px) 40px;clip-path:circle(0 at calc(100% - 60px) 38px);transition:clip-path .7s cubic-bezier(.7,0,.2,1),visibility .7s;visibility:hidden}
+body.menu #menu{clip-path:circle(150% at calc(100% - 60px) 38px);visibility:visible}
+body.menu nav{color:#fff;background:transparent;box-shadow:none}
+body.menu nav ul{visibility:hidden}
+body.menu #menuBtn{background:var(--ink);color:#fff}
+#menu a{font:clamp(44px,9vw,110px)/1 Anton,Impact,sans-serif;text-transform:uppercase;text-decoration:none;display:block;width:fit-content;transition:transform .3s,color .3s}
+#menu a:hover{transform:translateX(20px);color:var(--ink)}
+#menu p{margin-top:30px;font-size:16px}
+
+/* hero */
+.hero{position:relative;height:min(100svh,900px);min-height:640px;overflow:hidden;color:#fff;background:radial-gradient(circle at 50% 42%,#8fd0ff 0,#2b59ff 40%,transparent 75%),radial-gradient(circle at 90% 90%,#22b8ff 0,transparent 45%),radial-gradient(circle at 5% 10%,#5b3bff 0,transparent 40%),var(--deep)}
+.ghost{position:absolute;top:70px;left:0;right:0;text-align:center;font:clamp(80px,17vw,260px)/1 Anton,Impact,sans-serif;text-transform:uppercase;color:#ffffff1f;white-space:nowrap;pointer-events:none}
+.me{position:absolute;bottom:0;left:50%;height:86%;width:auto;max-width:none;translate:-50% 0;z-index:1;filter:drop-shadow(0 30px 40px #0a1a7866)}
+.meW{position:absolute;inset:0;z-index:1;pointer-events:none}
+.intro{position:absolute;z-index:3;left:max(4vw,16px);top:26%;max-width:330px;font-size:18px;font-weight:500}
+.intro p{margin:0 0 20px}
+.name{position:absolute;z-index:2;left:max(4vw,16px);right:max(4vw,16px);bottom:-.06em;pointer-events:none}
+.name small{display:block;font-size:15px;font-weight:600;margin-bottom:6px}
+.name h1{font:clamp(110px,24vw,360px)/.8 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:-.01em;overflow:hidden;padding-top:.04em}
+.name h1 span{display:inline-block;animation:rise 1s cubic-bezier(.2,.8,.2,1) both;animation-play-state:paused}
+body.ready .name h1 span,body.ready .anim{animation-play-state:running}
+@keyframes rise{from{transform:translateY(105%)}to{transform:none}}
+.anim{animation:fadeUp .9s .3s both;animation-play-state:paused}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.float{position:absolute;z-index:3;border-radius:18px;text-decoration:none;transition:transform .2s}
+.f1{right:max(4vw,16px);top:22%;width:220px;background:#fff;color:var(--ink);padding:8px;box-shadow:0 20px 50px #0a1a6655}
+.f1 img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
+.f1 div{display:flex;justify-content:space-between;align-items:center;padding:10px 6px 4px;font-size:14px;font-weight:600}
+.f1 b{color:var(--or)}
+.f1i{position:relative;display:block}
+.f1i i{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:var(--grad);display:grid;place-items:center;box-shadow:0 6px 20px #0006;transition:transform .3s}
+.f1i i svg{width:20px;fill:#fff;margin-left:3px}
+.f1:hover .f1i i{transform:scale(1.15)}
+.f2{right:max(4vw,16px);bottom:31%;display:flex;gap:12px;align-items:center;background:var(--ink);color:#fff;padding:8px 10px 8px 8px;font-size:14px;width:260px}
+.f2 img{width:52px;height:52px;object-fit:cover;border-radius:10px}
+.f2 small{display:block;opacity:.6;font-size:13px}
+.f2 .ar{margin-left:auto;width:34px;height:34px;border-radius:50%;background:var(--or);display:grid;place-items:center;flex:none;font-style:normal}
+.badge{position:absolute;z-index:3;right:max(4vw,16px);bottom:8%;width:130px;height:130px;display:grid;place-items:center;text-decoration:none}
+.badge svg{position:absolute;inset:0;animation:spin 14s linear infinite}
+.badge text{fill:#fff;font:600 11.5px "Inter Tight",sans-serif;letter-spacing:.18em}
+.badge i{width:46px;height:46px;border-radius:50%;background:#fff;color:var(--or);display:grid;place-items:center;font-style:normal;font-size:22px;transition:transform .3s}
+.badge:hover i{transform:rotate(-45deg) scale(1.1)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:860px){
+  .hero{height:auto;min-height:0;padding-top:92px}
+  .intro{position:relative;top:0;left:0;max-width:none;padding:0 max(4vw,16px)}
+  .me{position:relative;left:auto;translate:none;margin:16px auto 0;height:min(62vh,520px);display:block}
+  .name{bottom:-.04em}
+  .f1,.badge,.ghost,.f2{display:none}
+  .f2{right:12px;bottom:auto;top:min(48vh,440px);width:auto}
+  .f2>span{display:none}
+}
+
+/* marquee */
+.marq{border-bottom:1px solid var(--line);overflow:hidden;padding:26px 0;display:flex;align-items:center;gap:30px}
+.marq .lab{flex:none;padding-left:max(4vw,16px);font-size:14px;font-weight:600;color:var(--mute);line-height:1.3}
+.mq{flex:1;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.track{display:flex;gap:48px;align-items:center;width:max-content;animation:marq 34s linear infinite}
+.marq:hover .track{animation-play-state:paused}
+.track span{display:flex;align-items:center;gap:12px;font-size:clamp(17px,1.6vw,20px);font-weight:600;color:var(--ink);white-space:nowrap;transition:color .25s}
+.track svg{width:clamp(32px,3vw,40px);height:clamp(32px,3vw,40px);fill:var(--c);flex:none;transition:fill .25s,transform .3s}
+.track span:hover{color:var(--or)}
+.track span:hover svg{transform:scale(1.18) rotate(-6deg)}
+@keyframes marq{to{transform:translateX(calc(-50% - 28px))}}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:end}
+.about .txt p{color:var(--mute);margin:0 0 16px;max-width:58ch}
+.about .txt p.lead{color:var(--ink);font-size:clamp(19px,1.8vw,22px)}
+.pic{position:relative;border-radius:24px;overflow:hidden}
+.pic img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .6s}
+.pic:hover img{transform:scale(1.05)}
+.pic span{position:absolute;left:14px;bottom:14px;background:#fff;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin-top:clamp(40px,6vw,72px);background:var(--line);border-block:1px solid var(--line)}
+.stats div{background:#fff;padding:24px 16px 24px 0}
+.stats div+div{padding-left:20px}
+.stats b{display:block;font:clamp(48px,6vw,80px)/1 Anton,Impact,sans-serif;font-weight:400}
+.stats b sup{color:var(--or);font-size:.4em}
+.stats span{color:var(--mute);font-size:15px}
+@media(max-width:860px){.about{grid-template-columns:1fr}.pic{max-width:440px}.stats{grid-template-columns:1fr 1fr}.stats div,.stats div+div{padding:20px 12px}}
+
+/* competencies */
+.focus{background:var(--grey)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:clamp(32px,5vw,56px)}
+.head p{max-width:40ch;color:var(--mute);margin:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.cc{background:#fff;border-radius:22px;padding:26px;min-height:300px;display:flex;flex-direction:column;transition:background .3s,color .3s,transform .2s}
+.cc svg{width:54px;height:54px;transition:transform .5s}
+.cc svg *{transition:stroke .3s}
+.cc h3{font:clamp(24px,2.2vw,30px)/1 Anton,Impact,sans-serif;text-transform:uppercase;margin:auto 0 12px;padding-top:30px}
+.cc p{margin:0;color:var(--mute);font-size:16px;transition:color .3s}
+.cc:hover{background:var(--grad);color:#fff}
+.cc:hover p{color:#fff}
+.cc:hover svg{transform:rotate(-12deg) scale(1.1)}
+.cc:hover svg *{stroke:#fff}
+
+
+.vid{position:relative;border-radius:24px;overflow:hidden;background:#000;margin-bottom:clamp(28px,4vw,48px);aspect-ratio:16/9;box-shadow:0 30px 80px #0008}
+.vid video{display:block;width:100%;height:100%;object-fit:cover;background:#000}
+.vid.on video{object-fit:contain}
+.play{position:absolute;inset:0;border:0;padding:0;cursor:pointer;background:linear-gradient(180deg,transparent 45%,#000c);display:flex;align-items:flex-end;justify-content:flex-start;gap:18px;padding:clamp(16px,3vw,36px);text-align:left;color:#fff}
+.play .pb{position:absolute;left:50%;top:50%;width:clamp(72px,9vw,112px);height:clamp(72px,9vw,112px);margin:calc(clamp(72px,9vw,112px)/-2) 0 0 calc(clamp(72px,9vw,112px)/-2);border-radius:50%;background:var(--grad);display:grid;place-items:center;box-shadow:0 0 0 0 #2b59ff88;animation:pulse 2.2s infinite;transition:transform .3s}
+.play .pb svg{width:40%;fill:#fff;margin-left:6%}
+.play:hover .pb{transform:scale(1.12)}
+.play .pt b{display:block;font:clamp(24px,3vw,40px)/1 Anton,Impact,sans-serif;text-transform:uppercase}
+.play .pt small{font-size:15px;opacity:.85}
+.vid.on .play{display:none}
+@keyframes pulse{70%{box-shadow:0 0 0 26px #2b59ff00}100%{box-shadow:0 0 0 0 #2b59ff00}}
+@media(max-width:600px){.play .pt small{display:none}}
+.apphead{display:flex;align-items:center;gap:clamp(16px,2.5vw,32px)}
+.appicon{flex:none;width:clamp(84px,10vw,140px);aspect-ratio:1;border-radius:24%;overflow:hidden;padding:0;border:0;cursor:zoom-in;background:#222;box-shadow:0 0 0 1px #ffffff22,0 18px 40px #2b59ff55;transition:transform .35s}
+.appicon img{display:block;width:100%;height:100%;object-fit:cover}
+.appicon:hover{transform:rotate(-6deg) scale(1.06)}
+@media(max-width:600px){.apphead{flex-direction:column;align-items:flex-start}}
+.quest{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,3vw,40px);align-items:center;padding:clamp(20px,3vw,36px);margin-bottom:clamp(20px,3vw,32px);border-radius:24px;background:linear-gradient(#141821,#141821) padding-box,linear-gradient(120deg,#0081FB,#3ab4ff,#2b59ff) border-box;border:2px solid transparent;overflow:hidden}
+.quest::after{content:"";position:absolute;right:-80px;top:-80px;width:280px;height:280px;border-radius:50%;background:radial-gradient(#0081fb55,transparent 70%);pointer-events:none}
+.qmain{display:flex;gap:clamp(16px,2vw,26px);align-items:center}
+.qlogo{flex:none;width:clamp(72px,8vw,110px);height:auto;filter:drop-shadow(0 8px 24px #0081fb66);animation:qf 4s ease-in-out infinite}
+@keyframes qf{50%{transform:translateY(-6px)}}
+.qmain small{display:block;font-size:14px;font-weight:600;color:#8fc3ff}
+.qmain b{display:block;font:clamp(36px,4.6vw,60px)/.95 Anton,Impact,sans-serif;text-transform:uppercase;font-weight:400}
+.qmain p{margin:10px 0 0;color:#cfcac4;font-size:16px;max-width:44ch}
+.qspecs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;position:relative;z-index:1}
+.qspecs div{display:flex;align-items:center;gap:12px;background:#ffffff0d;border:1px solid #ffffff1a;border-radius:16px;padding:12px 14px;transition:background .25s,transform .25s}
+.qspecs div:hover{background:#0081fb26;transform:translateY(-3px)}
+.qspecs svg{width:30px;height:30px;flex:none}
+.qspecs span{font-weight:600;font-size:15px;line-height:1.25}
+.qspecs small{display:block;font-weight:500;font-size:13px;color:#a9a39b}
+@media(max-width:900px){.quest{grid-template-columns:1fr}}
+@media(max-width:480px){.qmain{flex-direction:column;align-items:flex-start}}
+.qdl{margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+.btn.dl{background:linear-gradient(120deg,#0081FB,#3ab4ff);color:#fff;min-height:52px;box-shadow:0 10px 30px #0081fb55}
+.btn.dl svg{width:20px;height:20px}
+.btn.dl:hover{background:#fff;color:#0064e1}
+.btn.dl:hover .ar{background:#0081fb22}
+.qdl small{flex:1 1 220px;font-size:13px;color:#a9a39b;line-height:1.45}
+/* fyp */
+.fyp{background:var(--ink);color:#fff}
+.fyp .head p{color:#bdb8b2}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.stage{border-radius:22px;overflow:hidden;background:#222;cursor:zoom-in;display:block;padding:0;border:0;width:100%}
+.stage img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:center 30%;transition:opacity .2s}
+.thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.thumbs button{padding:0;border:2px solid transparent;border-radius:12px;overflow:hidden;cursor:pointer;background:none;opacity:.55;transition:opacity .2s,border-color .2s}
+.thumbs button.on,.thumbs button:hover{opacity:1;border-color:var(--or)}
+.thumbs img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.medal{display:flex;gap:14px;align-items:center;background:var(--grad);border-radius:18px;padding:16px 18px;margin-bottom:22px;font-weight:600}
+.medal i{flex:none;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#c9ced6 45%,#8c94a1);box-shadow:inset 0 0 0 3px #ffffff66}
+.fyp .desc p{color:#cfcac4;margin:0 0 14px}
+.acc{margin-top:18px;border-top:1px solid #ffffff26}
+.acc button{width:100%;display:flex;justify-content:space-between;align-items:center;min-height:58px;background:none;border:0;border-bottom:1px solid #ffffff26;cursor:pointer;font-size:18px;font-weight:600;text-align:left;padding:0}
+.acc button b{width:30px;height:30px;border-radius:50%;border:1.5px solid #ffffff55;display:grid;place-items:center;transition:transform .3s,background .3s;flex:none;font-weight:400}
+.acc button[aria-expanded=true] b{transform:rotate(45deg);background:var(--or);border-color:var(--or)}
+.pane{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s}
+.pane>div{overflow:hidden;color:#cfcac4}
+.pane>div p{margin:12px 0 16px}
+.acc button[aria-expanded=true]+.pane{grid-template-rows:1fr}
+@media(max-width:860px){.fgrid{grid-template-columns:1fr}}
+
+/* work list */
+.list{border-top:1.5px solid var(--ink)}
+.item{border-bottom:1px solid var(--line)}
+.row{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:20px;align-items:center;background:none;border:0;cursor:pointer;text-align:left;padding:clamp(20px,3vw,34px) 0}
+.row h3{font:clamp(34px,5.4vw,76px)/.95 Anton,Impact,sans-serif;text-transform:uppercase;transition:transform .35s,color .3s}
+.row small{color:var(--mute);font-size:15px;white-space:nowrap}
+.row .pl{width:52px;height:52px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-size:24px;transition:transform .35s,background .3s,color .3s,border-color .3s}
+.row:hover h3{transform:translateX(16px);color:var(--or)}
+.row[aria-expanded=true] .pl{transform:rotate(45deg);background:var(--or);border-color:var(--or);color:#fff}
+.body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.2,.8,.2,1)}
+.row[aria-expanded=true]+.body{grid-template-rows:1fr}
+.body>div{overflow:hidden}
+.inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:clamp(20px,4vw,48px);padding-bottom:36px}
+.inner p{color:var(--mute);margin:0 0 14px}
+.inner ul{color:var(--mute);margin:0 0 16px;padding-left:20px}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.tools span{background:var(--grey);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;position:relative}
+.tools span[data-tip]{cursor:help}
+.tools span[data-tip]::before{content:"i";display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--or);color:#fff;font-size:11px;margin-right:6px;vertical-align:1px}
+.tools span:hover{background:var(--ink);color:#fff}
+.tools span[data-tip]:hover::after{content:attr(data-tip);position:absolute;left:0;bottom:calc(100% + 8px);width:min(280px,70vw);background:var(--ink);color:#fff;font-weight:400;padding:10px 12px;border-radius:12px;z-index:5;font-size:14px;line-height:1.45}
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.shot{flex:none;scroll-snap-align:start;height:clamp(200px,26vw,320px);padding:0;border:0;background:var(--grey);border-radius:16px;overflow:hidden;cursor:zoom-in}
+.shot img{display:block;height:100%;width:auto;max-width:none;transition:transform .5s}
+.shot:hover img{transform:scale(1.05)}
+.sn{display:flex;gap:8px;margin-top:8px}
+.sn button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);background:#fff;cursor:pointer;font-size:18px}
+.sn button:hover{background:var(--ink);color:#fff}
+#peek{position:fixed;left:0;top:0;z-index:30;width:280px;height:210px;margin:-105px 0 0 -140px;border-radius:16px;overflow:hidden;pointer-events:none;opacity:0;scale:.6;transition:opacity .25s,scale .25s;box-shadow:0 20px 50px #0004}
+#peek.on{opacity:1;scale:1}
+#peek img{width:100%;height:100%;object-fit:cover}
+@media(max-width:860px){.inner{grid-template-columns:1fr}.row small{display:none}#peek{display:none}}
+
+/* skills */
+.skills{background:var(--grey)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.tabs button{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--ink);background:none;cursor:pointer;font-weight:600;font-size:15px;transition:background .2s,color .2s}
+.tabs button.on,.tabs button:hover{background:var(--ink);color:#fff}
+.sk{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px}
+.sk div{background:#fff;border-radius:18px;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px;transition:background .2s,color .2s}
+.sk div:hover{background:var(--ink);color:#fff}
+.sk b{font-weight:600}
+.sk span{flex:none;font-size:13px;font-weight:600;background:var(--grey);color:var(--ink);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.lv.l1{background:#e3efff;color:#1d3fa8}
+.lv.l2{background:#9cc8ff;color:#0a1a78}
+.lv.l3{background:#4f8bff;color:#fff}
+.lv.l4{background:#2b59ff;color:#fff}
+.lv.l5{background:#0a1a78;color:#fff}
+.sk div{border-left:4px solid transparent}
+.sk div.l1{border-left-color:#cfe2ff}.sk div.l2{border-left-color:#9cc8ff}.sk div.l3{border-left-color:#4f8bff}.sk div.l4{border-left-color:#2b59ff}.sk div.l5{border-left-color:#0a1a78}
+.key{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:-8px 0 22px;font-size:14px;color:var(--mute)}
+.key .lv{font-size:13px;font-weight:600;border-radius:999px;padding:4px 10px}
+.key i{font-style:normal;opacity:.6}
+.sk div.out{display:none}
+.sk div.pop{animation:pop .35s both}
+@keyframes pop{from{opacity:0;transform:scale(.9)}}
+
+/* journey */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.steps li{border-top:2px solid var(--ink);padding-top:22px;position:relative;transition:border-color .3s}
+.steps li::before{content:"";position:absolute;top:-8px;left:0;width:14px;height:14px;border-radius:50%;background:var(--ink);transition:background .3s,transform .3s}
+.steps li:hover{border-color:var(--or)}
+.steps li:hover::before{background:var(--or);transform:scale(1.4)}
+.steps li.now{border-color:var(--or)}
+.steps li.now::before{background:var(--or);box-shadow:0 0 0 6px #2b59ff33}
+.steps .w{font-size:14px;font-weight:600;color:var(--or)}
+.steps h3{font:24px/1.05 Anton,Impact,sans-serif;text-transform:uppercase;margin:8px 0}
+.steps p{margin:0;color:var(--mute);font-size:15px}
+@media(max-width:1000px){.steps{grid-template-columns:1fr 1fr;row-gap:32px}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}}
+
+/* contact */
+.contact{background:radial-gradient(circle at 85% 15%,#8fd0ff,transparent 40%),radial-gradient(circle at 10% 90%,#5b3bff,transparent 45%),linear-gradient(135deg,var(--deep),var(--or) 60%,var(--or2));color:#fff;overflow:hidden}
+.contact .tag::before{background:#fff}
+.contact h2{font:clamp(64px,13vw,200px)/.85 Anton,Impact,sans-serif;text-transform:uppercase}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center;margin-top:40px}
+.cgrid p{max-width:46ch;font-size:19px;margin:0 0 22px}
+.mail{font:clamp(24px,3.6vw,46px)/1.15 Anton,Impact,sans-serif;overflow-wrap:anywhere;text-decoration:none;display:inline-block;border-bottom:3px solid #fff}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.mag{width:clamp(150px,16vw,200px);aspect-ratio:1;border-radius:50%;background:var(--ink);color:#fff;border:0;cursor:pointer;font-weight:700;font-size:17px;display:grid;place-items:center;text-align:center;transition:background .3s,color .3s,translate .2s}
+.mag:hover{background:#fff;color:var(--or)}
+@media(max-width:700px){.cgrid{grid-template-columns:1fr}}
+footer{background:var(--ink);color:#fff;padding:36px max(4vw,16px) 28px;overflow:hidden}
+footer .big{font:clamp(48px,11vw,170px)/.85 Anton,Impact,sans-serif;text-transform:uppercase;color:#2b2b2b;margin-bottom:24px;white-space:nowrap}
+footer .row2{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;color:#bbb}
+#top{position:fixed;right:18px;bottom:18px;z-index:12;width:52px;height:52px;border-radius:50%;border:0;background:var(--grad);color:#fff;font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;transform:translateY(10px)}
+#top.on{opacity:1;pointer-events:auto;transform:none}
+
+
+/* sound toggle */
+#snd{position:fixed;left:18px;bottom:18px;z-index:12;height:48px;padding:0 16px 0 12px;border-radius:999px;border:0;background:var(--ink);color:#fff;display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:600;font-size:14px;box-shadow:0 8px 24px #0003;transition:background .25s}
+#snd:hover{background:var(--or)}
+#snd .eq{display:flex;align-items:flex-end;gap:3px;height:16px;width:18px}
+#snd .eq i{width:3px;background:currentColor;border-radius:2px;height:4px;transition:height .2s}
+#snd.on .eq i{animation:eq .9s ease-in-out infinite}
+#snd.on .eq i:nth-child(2){animation-delay:.15s}#snd.on .eq i:nth-child(3){animation-delay:.3s}#snd.on .eq i:nth-child(4){animation-delay:.45s}
+@keyframes eq{0%,100%{height:4px}50%{height:16px}}
+@media(max-width:600px){#snd span{display:none}#snd{padding:0 15px}}
+/* lightbox */
+dialog{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;width:100vw;height:100vh;color:#fff}
+dialog::backdrop{background:#0e0e0ef2}
+dialog .lbw{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 76px 20px}
+dialog img{max-width:100%;max-height:calc(100vh - 140px);border-radius:12px;object-fit:contain}
+dialog p{margin:12px 0 0;font-size:15px;text-align:center}
+dialog .x,dialog .pv,dialog .nx{position:fixed;width:50px;height:50px;border-radius:50%;border:0;background:var(--or);color:#fff;font-size:22px;cursor:pointer}
+dialog .x{top:14px;right:14px}
+dialog .pv{left:12px;top:calc(50% - 25px)}
+dialog .nx{right:12px;top:calc(50% - 25px)}
+@media(max-width:600px){dialog .lbw{padding:70px 12px 80px}dialog .pv,dialog .nx{top:auto;bottom:16px}}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  #pre{display:none}
+}
+</style>
+</head>
+<body>
+
+<div id="pre" aria-hidden="true">
+  <div class="n"><span id="pct">0</span>%</div>
+  <div class="bar"><i id="pbar"></i></div>
+  <div class="who"><span>Danny Qusyairy</span><span>Portfolio 2026</span></div>
+</div>
+<div id="cur"></div><div id="ring"></div>
+<div id="peek"><img id="peekImg" alt=""></div>
+
+<nav id="nav" aria-label="Main">
+  <a class="logo" href="#home">Danny Q.<sup>®</sup></a>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#fyp">Project</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
+</nav>
+<div id="menu">
+  <a href="#about">About</a><a href="#fyp">Final project</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+  <p>secondq03@gmail.com · linkedin.com/in/damnyq</p>
+</div>
+
+<header class="hero" id="home">
+  <div class="ghost">Qusyairy</div>
+  <div class="intro anim">
+    <p>Information Technology (Media Informative) student from UniSZA. Crafting intuitive user experiences and visual storytelling.</p>
+    <a class="btn light" href="#contact">Let's talk <span class="ar">↗</span></a>
+  </div>
+  <img class="me" id="me" src="img/hero.webp" alt="Danny Qusyairy wearing his silver medal">
+  <a class="badge anim" href="#contact" aria-label="Open to internships, contact me">
+    <svg viewBox="0 0 130 130" aria-hidden="true"><defs><path id="circ" d="M65 65 m-50 0 a50 50 0 1 1 100 0 a50 50 0 1 1 -100 0"/></defs><text><textPath href="#circ">OPEN TO INTERNSHIPS • UI/UX • MEDIA •</textPath></text></svg>
+    <i>↓</i>
+  </a>
+  <div class="name">
+    <small class="anim">Aspiring UI/UX &amp; digital media professional</small>
+    <h1 aria-label="Danny"><span>Danny</span></h1>
+  </div>
+</header>
+
+<div class="marq">
+  <div class="lab">Tools I<br>work with</div>
+  <div class="mq"><div class="track" id="track"></div></div>
+</div>
+
+<section class="band" id="about">
+  <div class="wrap">
+    <div class="tag">About me</div>
+    <div class="about">
+      <div class="txt">
+        <h2 class="disp" style="margin-bottom:28px">My impact through <em>user experience</em></h2>
+        <p class="lead">Greetings, I'm Danny Qusyairy, an Information Technology student and aspiring UI/UX &amp; digital media professional.</p>
+        <p>I'm an Information Technology (Media Informative) student from UniSZA. Passionate about crafting intuitive user experiences and visual storytelling through UI/UX design and multimedia production.</p>
+        <p>It started in high school with photography and graphic design. Today I'm still a freelance photographer, and I design, model, animate, edit and build, from Figma prototypes to a full VR heritage app in Unity.</p>
+        <a class="btn" href="#work">See my work <span class="ar">↗</span></a>
+      </div>
+      <div class="pic"><img src="img/me-1.webp" alt="Danny Qusyairy standing by a lake with mountains behind"><span>That's me</span></div>
+    </div>
+    <div class="stats" id="stats">
+      <div><b data-n="3">3</b><span>Core competencies</span></div>
+      <div><b data-n="19">19</b><span>Skills across design, code and people</span></div>
+      <div><b data-n="3">3</b><span>Languages: Malay, English, Japanese</span></div>
+      <div><b>Silver<sup>●</sup></b><span>Final Year Showcase, 2026</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band focus">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="tag">Core competencies</div><h2 class="disp">Focused on design<br><em>that delivers</em> results</h2></div>
+      <p>Three things I bring to a team, from first wireframe to finished visuals.</p>
+    </div>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<section class="band fyp" id="fyp">
+  <div class="wrap">
+    <div class="head">
+      <div class="apphead"><button class="appicon" id="appicon" type="button" aria-label="Enlarge the Virtual Masjid Ulul Albab app logo"><img src="img/app-logo.webp" alt="Virtual Masjid Ulul Albab app logo: a wooden mosque model beside a VR headset"></button><div><div class="tag">Final year project</div><h2 class="disp">Virtual Masjid <em>Ulul Albab</em></h2></div></div>
+      <p>A Virtual Reality digital conservation application for a wooden heritage mosque.</p>
+    </div>
+    <div class="quest">
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0081FB"/><stop offset="1" stop-color="#3ab4ff"/></linearGradient></defs></svg>
+      <div class="qmain">
+        <svg class="qlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.86 5.297 5.297 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.743 3.743 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a44.908 44.908 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 1.817-2.486 1.817-.524 0-1.038-.237-1.383-.794-.263-.426-.464-1.13-.464-2.046 0-2.221.63-4.535 1.66-6.088.454-.687.964-1.226 1.533-1.533a2.264 2.264 0 0 1 1.088-.285z" fill="url(#mg)"/></svg>
+        <div><small>Built for</small><b>Meta Quest</b><p>Made to be explored in virtual reality on the Meta Quest headset: walk, fly and interact inside the mosque with controllers or your own hands.</p>
+          <div class="qdl"><a class="btn dl" href="https://drive.google.com/drive/folders/1vxvNEKH4ZdXpUTxLlucuElR_4BM5ZQjo?usp=sharing" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download the APK <span class="ar">↗</span></a><small>Opens a Google Drive folder. Install on your Quest by sideloading, for example with SideQuest or Meta Quest Developer Hub.</small></div></div>
+      </div>
+      <div class="qspecs"><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12.9288 4.2939 3.7997 2.1929c.1366.077.1415.2905 0 .3675l-4.515 2.6076a.4192.4192 0 0 1-.4246 0L7.274 6.8543c-.139-.0745-.1415-.293 0-.3675l3.7972-2.193V0L1.3758 5.5977V16.793l3.7177-2.1456v-4.3858c-.0025-.1565.1813-.2682.318-.1838l4.5148 2.6076a.4252.4252 0 0 1 .2136.3676v5.2127c.0025.1565-.1813.2682-.3179.1838l-3.7996-2.1929-3.7178 2.1457L12 24l9.6954-5.5977-3.7178-2.1457-3.7996 2.1929c-.1341.082-.3229-.0248-.3179-.1838V13.053c0-.1565.087-.2956.2136-.3676l4.5149-2.6076c.134-.082.3228.0224.3179.1838v4.3858l3.7177 2.1456V5.5977L12.9288 0Z" fill="#fff"/></svg><span><small>Engine</small>Unity</span></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#9b4dca" d="M12 0l10.4 6v12L12 24 1.6 18V6z"/><text x="12" y="16" text-anchor="middle" font-family="Inter Tight,Arial,sans-serif" font-weight="700" font-size="10" fill="#fff">C#</text></svg><span><small>Scripting</small>C#</span></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.51 13.214c.046-.8.438-1.506 1.03-2.006a3.424 3.424 0 0 1 2.212-.79c.85 0 1.631.3 2.211.79.592.5.983 1.206 1.028 2.005.045.823-.285 1.586-.865 2.153a3.389 3.389 0 0 1-2.374.938 3.393 3.393 0 0 1-2.376-.938c-.58-.567-.91-1.33-.865-2.152M7.35 14.831c.006.314.106.922.256 1.398a7.372 7.372 0 0 0 1.593 2.757 8.227 8.227 0 0 0 2.787 2.001 8.947 8.947 0 0 0 3.66.76 8.964 8.964 0 0 0 3.657-.772 8.285 8.285 0 0 0 2.785-2.01 7.428 7.428 0 0 0 1.592-2.762 6.964 6.964 0 0 0 .25-3.074 7.123 7.123 0 0 0-1.016-2.779 7.764 7.764 0 0 0-1.852-2.043h.002L13.566 2.55l-.02-.015c-.492-.378-1.319-.376-1.86.002-.547.382-.609 1.015-.123 1.415l-.001.001 3.126 2.543-9.53.01h-.013c-.788.001-1.545.518-1.695 1.172-.154.665.38 1.217 1.2 1.22V8.9l4.83-.01-8.62 6.617-.034.025c-.813.622-1.075 1.658-.563 2.313.52.667 1.625.668 2.447.004L7.414 14s-.069.52-.063.831zm12.09 1.741c-.97.988-2.326 1.548-3.795 1.55-1.47.004-2.827-.552-3.797-1.538a4.51 4.51 0 0 1-1.036-1.622 4.282 4.282 0 0 1 .282-3.519 4.702 4.702 0 0 1 1.153-1.371c.942-.768 2.141-1.183 3.396-1.185 1.256-.002 2.455.41 3.398 1.175.48.391.87.854 1.152 1.367a4.28 4.28 0 0 1 .522 1.706 4.236 4.236 0 0 1-.239 1.811 4.54 4.54 0 0 1-1.035 1.626" fill="#E87D0D"/></svg><span><small>3D modelling</small>Blender</span></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V4.5a1.5 1.5 0 0 1 3 0V10m0-.5V3.5a1.5 1.5 0 0 1 3 0V10m0-5.5a1.5 1.5 0 0 1 3 0V13a7 7 0 0 1-7 7h-.6a6 6 0 0 1-4.7-2.3L3 14.3a1.6 1.6 0 0 1 2.4-2.1L9 15V6.5a1.5 1.5 0 0 1 3 0" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><small>Interaction</small>Hand tracking</span></div></div>
+    </div>
+    <div class="vid" id="vid">
+      <video id="vidEl" preload="metadata" playsinline poster="img/fyp-preview.webp" aria-label="Walkthrough video of the Virtual Masjid Ulul Albab VR app">
+        <source src="img/fyp-preview.mp4" type="video/mp4">
+      </video>
+      <button class="play" id="playBtn" type="button" aria-label="Play the app walkthrough video"><span class="pb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="pt"><b>Watch the app preview</b><small>VR walkthrough on Meta Quest · 3:37 · Malay subtitles</small></span></button>
+    </div>
+    <div class="fgrid">
+      <div>
+        <button class="stage" id="stage" type="button" aria-label="Enlarge image"><img id="stageImg" src="img/fyp-3.webp" alt="The Virtual Masjid Ulul Albab VR scene"></button>
+        <div class="thumbs" id="thumbs"></div>
+      </div>
+      <div class="desc">
+        <div class="medal"><i></i>Silver Medal – Final Year Showcase, Faculty of Informatics and Computing (2026)</div>
+        <p>Virtual Masjid Ulul Albab is a project designed to develop a digital conservation application for the Masjid Ulul Albab using Virtual Reality (VR) technology. The mosque, formerly known as Masjid Kayu Seberang Jertih, is a significant heritage building constructed primarily of high-grade wood and inspired by the architecture of Masjid Kampung Laut.</p>
+        <p>Heritage buildings like mosques are prone to destruction or damage from natural disasters, war, or aging structures. By digitally preserving the mosque, the project ensures that the remains of the past are actively engaged with the community and preserved for future generations, serving as a sustainable digital archive.</p>
+        <div class="acc" id="acc"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="work">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="tag">Skillsets and projects</div><h2 class="disp">Selected <em>work</em></h2></div>
+      <p>Open a discipline to see what I do, the tools I use and the work itself. Click any image to enlarge it.</p>
+    </div>
+    <div class="list" id="list"></div>
+  </div>
+</section>
+
+<section class="band skills" id="skills">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="tag">Skills</div><h2 class="disp">What I <em>work</em> with</h2></div>
+      <p>Filter by area. Colour shows my level, from beginner to native.</p>
+    </div>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="key" aria-label="Skill levels from lowest to highest"><span>Level:</span><span class="lv l1">Beginner</span><i>→</i><span class="lv l2">Intermediate</span><i>→</i><span class="lv l3">Developed</span><i>→</i><span class="lv l4">Fluent</span><i>→</i><span class="lv l5">Native</span></div>
+    <div class="sk" id="sk"></div>
+  </div>
+</section>
+
+<section class="band" id="journey">
+  <div class="wrap">
+    <div class="head"><div><div class="tag">Journey</div><h2 class="disp">The road <em>so far</em></h2></div></div>
+    <ol class="steps" id="steps"></ol>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div class="tag">Am I the right candidate?</div>
+    <h2>Let's work<br>together</h2>
+    <div class="cgrid">
+      <div>
+        <p>Connect with me! I'm open to internships in UI/UX design, digital media and multimedia production.</p>
+        <a class="mail" id="mail" href="mailto:secondq03@gmail.com">secondq03@gmail.com</a>
+        <div class="links">
+          <a class="btn light" href="http://www.linkedin.com/in/damnyq">LinkedIn · Danny Qusyairy <span class="ar">↗</span></a>
+        </div>
+      </div>
+      <button class="mag" id="mag" type="button">Copy my<br>email</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="big">Danny Qusyairy</div>
+  <div class="row2"><span>© 2026 Danny Qusyairy</span><span>secondq03@gmail.com</span></div>
+</footer>
+<button id="top" type="button" aria-label="Back to top">↑</button>
+<button id="snd" type="button" aria-pressed="true"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="sndTxt">Sound on</span></button>
+
+<dialog id="lb"><div class="lbw"><img id="lbImg" alt=""><p id="lbCap"></p></div><button class="x" type="button" id="lbX" aria-label="Close">×</button><button class="pv" type="button" id="lbP" aria-label="Previous">‹</button><button class="nx" type="button" id="lbN" aria-label="Next">›</button></dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine=matchMedia('(pointer:fine)').matches;
+
+/* tools marquee */
+const tools=[{"n": "Figma", "c": "#F24E1E", "s": "<path d=\"M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z\"/>"}, {"n": "Adobe Photoshop", "c": "#001E36", "s": "<rect width=\"24\" height=\"24\" rx=\"4\"/><text x=\"12\" y=\"16.6\" text-anchor=\"middle\" font-family=\"Inter Tight,Arial,sans-serif\" font-weight=\"700\" font-size=\"11\" fill=\"#31A8FF\">Ps</text>"}, {"n": "Adobe Lightroom", "c": "#001E36", "s": "<rect width=\"24\" height=\"24\" rx=\"4\"/><text x=\"12\" y=\"16.6\" text-anchor=\"middle\" font-family=\"Inter Tight,Arial,sans-serif\" font-weight=\"700\" font-size=\"11\" fill=\"#31A8FF\">Lr</text>"}, {"n": "Canva", "c": "#00C4CC", "s": "<circle cx=\"12\" cy=\"12\" r=\"12\"/><text x=\"12\" y=\"16.4\" text-anchor=\"middle\" font-family=\"Georgia,serif\" font-style=\"italic\" font-weight=\"700\" font-size=\"12\" fill=\"#fff\">C</text>"}, {"n": "Blender", "c": "#E87D0D", "s": "<path d=\"M12.51 13.214c.046-.8.438-1.506 1.03-2.006a3.424 3.424 0 0 1 2.212-.79c.85 0 1.631.3 2.211.79.592.5.983 1.206 1.028 2.005.045.823-.285 1.586-.865 2.153a3.389 3.389 0 0 1-2.374.938 3.393 3.393 0 0 1-2.376-.938c-.58-.567-.91-1.33-.865-2.152M7.35 14.831c.006.314.106.922.256 1.398a7.372 7.372 0 0 0 1.593 2.757 8.227 8.227 0 0 0 2.787 2.001 8.947 8.947 0 0 0 3.66.76 8.964 8.964 0 0 0 3.657-.772 8.285 8.285 0 0 0 2.785-2.01 7.428 7.428 0 0 0 1.592-2.762 6.964 6.964 0 0 0 .25-3.074 7.123 7.123 0 0 0-1.016-2.779 7.764 7.764 0 0 0-1.852-2.043h.002L13.566 2.55l-.02-.015c-.492-.378-1.319-.376-1.86.002-.547.382-.609 1.015-.123 1.415l-.001.001 3.126 2.543-9.53.01h-.013c-.788.001-1.545.518-1.695 1.172-.154.665.38 1.217 1.2 1.22V8.9l4.83-.01-8.62 6.617-.034.025c-.813.622-1.075 1.658-.563 2.313.52.667 1.625.668 2.447.004L7.414 14s-.069.52-.063.831zm12.09 1.741c-.97.988-2.326 1.548-3.795 1.55-1.47.004-2.827-.552-3.797-1.538a4.51 4.51 0 0 1-1.036-1.622 4.282 4.282 0 0 1 .282-3.519 4.702 4.702 0 0 1 1.153-1.371c.942-.768 2.141-1.183 3.396-1.185 1.256-.002 2.455.41 3.398 1.175.48.391.87.854 1.152 1.367a4.28 4.28 0 0 1 .522 1.706 4.236 4.236 0 0 1-.239 1.811 4.54 4.54 0 0 1-1.035 1.626\"/>"}, {"n": "Autodesk Maya", "c": "#37A5CC", "s": "<path d=\"M4.348 0 .69 2.203v16.875l3.657-2.203h17.297V1.219c0-.67-.551-1.219-1.22-1.219H4.349zm18.297 3.75v14.125H4.627l-1.943 1.17v3.736c0 .67.55 1.219 1.218 1.219H23.31V3.75h-.664zm-14.471.025h2.937l1.885 7.508 1.977-7.48-.012-.028h2.857v9.354h-2.216v-6.04l-1.565 6.026v.014h-2.203l-1.656-6.28v6.28H8.174V3.775zm1.33 14.762h1.18l1.068 3.543h-.902l-.217-.773H9.568l-.197.773h-.88l1.013-3.543zm1.918 0h.932l.648 1.494.643-1.494h.894l-1.113 2.133v1.41h-.887v-1.406l-1.117-2.137zm3.826 0h1.18l1.068 3.543h-.9l-.217-.773h-1.065l-.197.773h-.88l1.011-3.543zm-5.156.582-.362 1.53h.73l-.368-1.53zm5.744 0-.36 1.53h.73l-.37-1.53z\"/>"}, {"n": "DaVinci Resolve", "c": "#233A51", "s": "<path d=\"M17.621 0 5.977.004c-1.37 0-2.756.345-3.762 1.11a4.925 4.925 0 0 0-1.61 2.003C.233 3.93 0 5.02 0 5.951l.012 12.2c.002 1.604.479 3.057 1.461 4.112.984 1.056 2.462 1.683 4.331 1.691L16.856 24c1.26.005 3.095-.036 4.303-.714 1.075-.605 2.025-1.556 2.497-2.984.278-.84.345-2.084.344-3.147l-.021-11.13c-.002-.888-.15-2.023-.547-2.934-.425-.976-1.181-1.815-2.322-2.425C20.353.26 19.123 0 17.622 0zm0 .93c1.378 0 2.538.295 3.04.565.977.523 1.544 1.166 1.889 1.96.315.721.47 1.793.473 2.572l.018 11.13c.002 1.013-.097 2.257-.298 2.86-.396 1.202-1.146 1.946-2.063 2.462-.814.457-2.612.593-3.82.588l-11.05-.044c-1.657-.007-2.832-.534-3.626-1.386-.792-.851-1.212-2.06-1.212-3.485L.999 5.95c0-.829.196-1.827.474-2.437.345-.757.75-1.207 1.365-1.674C3.585 1.27 4.868.97 6.08.97zm-5.66 3.423c-1.976.089-3.204 1.658-3.214 3.29.019 1.443 1.635 3.481 2.884 4.53.12.099.154.109.33.18.062.025.198-.047.327-.135.36-.245.993-.947 1.648-1.738a7.67 7.67 0 0 0 1.031-1.683c.409-.89.261-1.599.235-1.888a3.983 3.983 0 0 0-.99-1.692 3.36 3.36 0 0 0-2.251-.864zm4.172 7.922a10.185 10.185 0 0 0-3.244.61c-.15.058-.26.1-.374.17-.057.036-.11.135-.105.292.017.433.29 1.278.624 2.27.384 1.135 1.066 2.27 1.844 2.74a3.23 3.23 0 0 0 2.53.342c.832-.243 1.595-.868 1.962-1.546.986-1.818.19-3.548-1.121-4.417-.447-.296-1.133-.445-1.89-.46-.074 0-.15-.002-.226-.001zm-8.432.038a6.201 6.201 0 0 0-.752.047c-.596.078-.932.273-1.29.51a3.177 3.177 0 0 0-1.365 1.979c-.075.552-.086 1.053.033 1.507.433 1.389 1.326 2.222 2.847 2.452.636.028 1.37-.063 1.99-.45 1.269-.782 2.08-3.17 2.412-4.742.053-.176.035-.357-.013-.42-.005-.067-.044-.113-.19-.183-.398-.192-1.32-.417-2.375-.6a7.68 7.68 0 0 0-1.297-.1z\"/>"}, {"n": "Unity", "c": "#000000", "s": "<path d=\"m12.9288 4.2939 3.7997 2.1929c.1366.077.1415.2905 0 .3675l-4.515 2.6076a.4192.4192 0 0 1-.4246 0L7.274 6.8543c-.139-.0745-.1415-.293 0-.3675l3.7972-2.193V0L1.3758 5.5977V16.793l3.7177-2.1456v-4.3858c-.0025-.1565.1813-.2682.318-.1838l4.5148 2.6076a.4252.4252 0 0 1 .2136.3676v5.2127c.0025.1565-.1813.2682-.3179.1838l-3.7996-2.1929-3.7178 2.1457L12 24l9.6954-5.5977-3.7178-2.1457-3.7996 2.1929c-.1341.082-.3229-.0248-.3179-.1838V13.053c0-.1565.087-.2956.2136-.3676l4.5149-2.6076c.134-.082.3228.0224.3179.1838v4.3858l3.7177 2.1456V5.5977L12.9288 0Z\"/>"}, {"n": "C#", "c": "#68217A", "s": "<path d=\"M12 0l10.4 6v12L12 24 1.6 18V6z\"/><text x=\"12\" y=\"16\" text-anchor=\"middle\" font-family=\"Inter Tight,Arial,sans-serif\" font-weight=\"700\" font-size=\"10\" fill=\"#fff\">C#</text>"}, {"n": "HTML5", "c": "#E34F26", "s": "<path d=\"M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z\"/>"}, {"n": "CSS", "c": "#663399", "s": "<path d=\"M0 0v20.16A3.84 3.84 0 0 0 3.84 24h16.32A3.84 3.84 0 0 0 24 20.16V3.84A3.84 3.84 0 0 0 20.16 0Zm14.256 13.08c1.56 0 2.28 1.08 2.304 2.64h-1.608c.024-.288-.048-.6-.144-.84-.096-.192-.288-.264-.552-.264-.456 0-.696.264-.696.84-.024.576.288.888.768 1.08.72.288 1.608.744 1.92 1.296q.432.648.432 1.656c0 1.608-.912 2.592-2.496 2.592-1.656 0-2.4-1.032-2.424-2.688h1.68c0 .792.264 1.176.792 1.176.264 0 .456-.072.552-.24.192-.312.24-1.176-.048-1.512-.312-.408-.912-.6-1.32-.816q-.828-.396-1.224-.936c-.24-.36-.36-.888-.36-1.536 0-1.44.936-2.472 2.424-2.448m5.4 0c1.584 0 2.304 1.08 2.328 2.64h-1.608c0-.288-.048-.6-.168-.84-.096-.192-.264-.264-.528-.264-.48 0-.72.264-.72.84s.288.888.792 1.08c.696.288 1.608.744 1.92 1.296.264.432.408.984.408 1.656.024 1.608-.888 2.592-2.472 2.592-1.68 0-2.424-1.056-2.448-2.688h1.68c0 .744.264 1.176.792 1.176.264 0 .456-.072.552-.24.216-.312.264-1.176-.048-1.512-.288-.408-.888-.6-1.32-.816-.552-.264-.96-.576-1.2-.936s-.36-.888-.36-1.536c-.024-1.44.912-2.472 2.4-2.448m-11.031.018c.711-.006 1.419.198 1.839.63.432.432.672 1.128.648 1.992H9.336c.024-.456-.096-.792-.432-.96-.312-.144-.768-.048-.888.24-.12.264-.192.576-.168.864v3.504c0 .744.264 1.128.768 1.128a.65.65 0 0 0 .552-.264c.168-.24.192-.552.168-.84h1.776c.096 1.632-.984 2.712-2.568 2.688-1.536 0-2.496-.864-2.472-2.472v-4.032c0-.816.24-1.44.696-1.848.432-.408 1.146-.624 1.857-.63\"/>"}, {"n": "Java", "c": "#000000", "s": "<path d=\"M11.915 0 11.7.215C9.515 2.4 7.47 6.39 6.046 10.483c-1.064 1.024-3.633 2.81-3.711 3.551-.093.87 1.746 2.611 1.55 3.235-.198.625-1.304 1.408-1.014 1.939.1.188.823.011 1.277-.491a13.389 13.389 0 0 0-.017 2.14c.076.906.27 1.668.643 2.232.372.563.956.911 1.667.911.397 0 .727-.114 1.024-.264.298-.149.571-.33.91-.5.68-.34 1.634-.666 3.53-.604 1.903.062 2.872.39 3.559.704.687.314 1.15.664 1.925.664.767 0 1.395-.336 1.807-.9.412-.563.631-1.33.72-2.24.06-.623.055-1.32 0-2.066.454.45 1.117.604 1.213.424.29-.53-.816-1.314-1.013-1.937-.198-.624 1.642-2.366 1.549-3.236-.08-.748-2.707-2.568-3.748-3.586C16.428 6.374 14.308 2.394 12.13.215zm.175 6.038a2.95 2.95 0 0 1 2.943 2.942 2.95 2.95 0 0 1-2.943 2.943A2.95 2.95 0 0 1 9.148 8.98a2.95 2.95 0 0 1 2.942-2.942zM8.685 7.983a3.515 3.515 0 0 0-.145.997c0 1.951 1.6 3.55 3.55 3.55 1.95 0 3.55-1.598 3.55-3.55 0-.329-.046-.648-.132-.951.334.095.64.208.915.336a42.699 42.699 0 0 1 2.042 5.829c.678 2.545 1.01 4.92.846 6.607-.082.844-.29 1.51-.606 1.94-.315.431-.713.651-1.315.651-.593 0-.932-.27-1.673-.61-.741-.338-1.825-.694-3.792-.758-1.974-.064-3.073.293-3.821.669-.375.188-.659.373-.911.5s-.466.2-.752.2c-.53 0-.876-.209-1.16-.64-.285-.43-.474-1.101-.545-1.948-.141-1.693.176-4.069.823-6.614a43.155 43.155 0 0 1 1.934-5.783c.348-.167.749-.31 1.192-.425zm-3.382 4.362a.216.216 0 0 1 .13.031c-.166.56-.323 1.116-.463 1.665a33.849 33.849 0 0 0-.547 2.555 3.9 3.9 0 0 0-.2-.39c-.58-1.012-.914-1.642-1.16-2.08.315-.24 1.679-1.755 2.24-1.781zm13.394.01c.562.027 1.926 1.543 2.24 1.783-.246.438-.58 1.068-1.16 2.08a4.428 4.428 0 0 0-.163.309 32.354 32.354 0 0 0-.562-2.49 40.579 40.579 0 0 0-.482-1.652.216.216 0 0 1 .127-.03z\"/>"}, {"n": "Python", "c": "#3776AB", "s": "<path d=\"M11.858 0c-.978.005-1.913.088-2.736.234C6.7.662 6.26 1.558 6.26 3.21v2.182h5.725v.727H4.111c-1.664 0-3.121 1-3.577 2.903-.526 2.181-.549 3.542 0 5.82.407 1.694 1.379 2.902 3.043 2.902h1.969v-2.616c0-1.89 1.635-3.557 3.576-3.557h5.72c1.591 0 2.862-1.31 2.862-2.91v-5.45c0-1.553-1.309-2.718-2.863-2.977A18 18 0 0 0 11.858 0M8.762 1.755c.591 0 1.074.491 1.074 1.095 0 .601-.483 1.087-1.074 1.087A1.08 1.08 0 0 1 7.688 2.85c0-.604.48-1.095 1.074-1.095m9.656 4.364v2.543c0 1.971-1.671 3.63-3.577 3.63H9.122c-1.566 0-2.862 1.34-2.862 2.91v5.452c0 1.551 1.349 2.464 2.862 2.91 1.813.532 3.55.628 5.72 0 1.44-.418 2.862-1.258 2.862-2.91V18.47h-5.719v-.727h8.582c1.664 0 2.284-1.16 2.862-2.903.598-1.793.573-3.518 0-5.819-.41-1.656-1.196-2.903-2.862-2.903zm-3.216 13.807a1.08 1.08 0 0 1 1.074 1.088c0 .604-.48 1.094-1.074 1.094-.592 0-1.075-.49-1.075-1.094 0-.601.483-1.088 1.075-1.088\"/>"}, {"n": "C++", "c": "#00599C", "s": "<path d=\"M22.394 6c-.167-.29-.398-.543-.652-.69L12.926.22c-.509-.294-1.34-.294-1.848 0L2.26 5.31c-.508.293-.923 1.013-.923 1.6v10.18c0 .294.104.62.271.91.167.29.398.543.652.69l8.816 5.09c.508.293 1.34.293 1.848 0l8.816-5.09c.254-.147.485-.4.652-.69.167-.29.27-.616.27-.91V6.91c.003-.294-.1-.62-.268-.91zM12 19.11c-3.92 0-7.109-3.19-7.109-7.11 0-3.92 3.19-7.11 7.11-7.11a7.133 7.133 0 016.156 3.553l-3.076 1.78a3.567 3.567 0 00-3.08-1.78A3.56 3.56 0 008.444 12 3.56 3.56 0 0012 15.555a3.57 3.57 0 003.08-1.778l3.078 1.78A7.135 7.135 0 0112 19.11zm7.11-6.715h-.79v.79h-.79v-.79h-.79v-.79h.79v-.79h.79v.79h.79zm2.962 0h-.79v.79h-.79v-.79h-.79v-.79h.79v-.79h.79v.79h.79z\"/>"}, {"n": "Gemini", "c": "#8E75B2", "s": "<path d=\"M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81\"/>"}, {"n": "Ollama", "c": "#000000", "s": "<path d=\"M16.361 10.26a.894.894 0 0 0-.558.47l-.072.148.001.207c0 .193.004.217.059.353.076.193.152.312.291.448.24.238.51.3.872.205a.86.86 0 0 0 .517-.436.752.752 0 0 0 .08-.498c-.064-.453-.33-.782-.724-.897a1.06 1.06 0 0 0-.466 0zm-9.203.005c-.305.096-.533.32-.65.639a1.187 1.187 0 0 0-.06.52c.057.309.31.59.598.667.362.095.632.033.872-.205.14-.136.215-.255.291-.448.055-.136.059-.16.059-.353l.001-.207-.072-.148a.894.894 0 0 0-.565-.472 1.02 1.02 0 0 0-.474.007Zm4.184 2c-.131.071-.223.25-.195.383.031.143.157.288.353.407.105.063.112.072.117.136.004.038-.01.146-.029.243-.02.094-.036.194-.036.222.002.074.07.195.143.253.064.052.076.054.255.059.164.005.198.001.264-.03.169-.082.212-.234.15-.525-.052-.243-.042-.28.087-.355.137-.08.281-.219.324-.314a.365.365 0 0 0-.175-.48.394.394 0 0 0-.181-.033c-.126 0-.207.03-.355.124l-.085.053-.053-.032c-.219-.13-.259-.145-.391-.143a.396.396 0 0 0-.193.032zm.39-2.195c-.373.036-.475.05-.654.086-.291.06-.68.195-.951.328-.94.46-1.589 1.226-1.787 2.114-.04.176-.045.234-.045.53 0 .294.005.357.043.524.264 1.16 1.332 2.017 2.714 2.173.3.033 1.596.033 1.896 0 1.11-.125 2.064-.727 2.493-1.571.114-.226.169-.372.22-.602.039-.167.044-.23.044-.523 0-.297-.005-.355-.045-.531-.288-1.29-1.539-2.304-3.072-2.497a6.873 6.873 0 0 0-.855-.031zm.645.937a3.283 3.283 0 0 1 1.44.514c.223.148.537.458.671.662.166.251.26.508.303.82.02.143.01.251-.043.482-.08.345-.332.705-.672.957a3.115 3.115 0 0 1-.689.348c-.382.122-.632.144-1.525.138-.582-.006-.686-.01-.853-.042-.57-.107-1.022-.334-1.35-.68-.264-.28-.385-.535-.45-.946-.03-.192.025-.509.137-.776.136-.326.488-.73.836-.963.403-.269.934-.46 1.422-.512.187-.02.586-.02.773-.002zm-5.503-11a1.653 1.653 0 0 0-.683.298C5.617.74 5.173 1.666 4.985 2.819c-.07.436-.119 1.04-.119 1.503 0 .544.064 1.24.155 1.721.02.107.031.202.023.208a8.12 8.12 0 0 1-.187.152 5.324 5.324 0 0 0-.949 1.02 5.49 5.49 0 0 0-.94 2.339 6.625 6.625 0 0 0-.023 1.357c.091.78.325 1.438.727 2.04l.13.195-.037.064c-.269.452-.498 1.105-.605 1.732-.084.496-.095.629-.095 1.294 0 .67.009.803.088 1.266.095.555.288 1.143.503 1.534.071.128.243.393.264.407.007.003-.014.067-.046.141a7.405 7.405 0 0 0-.548 1.873c-.062.417-.071.552-.071.991 0 .56.031.832.148 1.279L3.42 24h1.478l-.05-.091c-.297-.552-.325-1.575-.068-2.597.117-.472.25-.819.498-1.296l.148-.29v-.177c0-.165-.003-.184-.057-.293a.915.915 0 0 0-.194-.25 1.74 1.74 0 0 1-.385-.543c-.424-.92-.506-2.286-.208-3.451.124-.486.329-.918.544-1.154a.787.787 0 0 0 .223-.531c0-.195-.07-.355-.224-.522a3.136 3.136 0 0 1-.817-1.729c-.14-.96.114-2.005.69-2.834.563-.814 1.353-1.336 2.237-1.475.199-.033.57-.028.776.01.226.04.367.028.512-.041.179-.085.268-.19.374-.431.093-.215.165-.333.36-.576.234-.29.46-.489.822-.729.413-.27.884-.467 1.352-.561.17-.035.25-.04.569-.04.319 0 .398.005.569.04a4.07 4.07 0 0 1 1.914.997c.117.109.398.457.488.602.034.057.095.177.132.267.105.241.195.346.374.43.14.068.286.082.503.045.343-.058.607-.053.943.016 1.144.23 2.14 1.173 2.581 2.437.385 1.108.276 2.267-.296 3.153-.097.15-.193.27-.333.419-.301.322-.301.722-.001 1.053.493.539.801 1.866.708 3.036-.062.772-.26 1.463-.533 1.854a2.096 2.096 0 0 1-.224.258.916.916 0 0 0-.194.25c-.054.109-.057.128-.057.293v.178l.148.29c.248.476.38.823.498 1.295.253 1.008.231 2.01-.059 2.581a.845.845 0 0 0-.044.098c0 .006.329.009.732.009h.73l.02-.074.036-.134c.019-.076.057-.3.088-.516.029-.217.029-1.016 0-1.258-.11-.875-.295-1.57-.597-2.226-.032-.074-.053-.138-.046-.141.008-.005.057-.074.108-.152.376-.569.607-1.284.724-2.228.031-.26.031-1.378 0-1.628-.083-.645-.182-1.082-.348-1.525a6.083 6.083 0 0 0-.329-.7l-.038-.064.131-.194c.402-.604.636-1.262.727-2.04a6.625 6.625 0 0 0-.024-1.358 5.512 5.512 0 0 0-.939-2.339 5.325 5.325 0 0 0-.95-1.02 8.097 8.097 0 0 1-.186-.152.692.692 0 0 1 .023-.208c.208-1.087.201-2.443-.017-3.503-.19-.924-.535-1.658-.98-2.082-.354-.338-.716-.482-1.15-.455-.996.059-1.8 1.205-2.116 3.01a6.805 6.805 0 0 0-.097.726c0 .036-.007.066-.015.066a.96.96 0 0 1-.149-.078A4.857 4.857 0 0 0 12 3.03c-.832 0-1.687.243-2.456.698a.958.958 0 0 1-.148.078c-.008 0-.015-.03-.015-.066a6.71 6.71 0 0 0-.097-.725C8.997 1.392 8.337.319 7.46.048a2.096 2.096 0 0 0-.585-.041Zm.293 1.402c.248.197.523.759.682 1.388.03.113.06.244.069.292.007.047.026.152.041.233.067.365.098.76.102 1.24l.002.475-.12.175-.118.178h-.278c-.324 0-.646.041-.954.124l-.238.06c-.033.007-.038-.003-.057-.144a8.438 8.438 0 0 1 .016-2.323c.124-.788.413-1.501.696-1.711.067-.05.079-.049.157.013zm9.825-.012c.17.126.358.46.498.888.28.854.36 2.028.212 3.145-.019.14-.024.151-.057.144l-.238-.06a3.693 3.693 0 0 0-.954-.124h-.278l-.119-.178-.119-.175.002-.474c.004-.669.066-1.19.214-1.772.157-.623.434-1.185.68-1.382.078-.062.09-.063.159-.012z\"/>"}, {"n": "Claude", "c": "#D97757", "s": "<path d=\"m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z\"/>"}];
+$('#track').innerHTML=[...tools,...tools].map((t,i)=>`<span style="--c:${t.c}"${i>=tools.length?' aria-hidden="true"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${t.s}</svg>${t.n}</span>`).join('');
+
+/* competencies */
+const ico={
+  ux:'<rect x="7" y="10" width="40" height="34" rx="5" fill="none" stroke="#2b59ff" stroke-width="3"/><path d="M7 19h40M15 27h12M15 34h20" stroke="#0e0e0e" stroke-width="3" stroke-linecap="round"/>',
+  d3:'<path d="M27 7l17 10v20L27 47 10 37V17z" fill="none" stroke="#2b59ff" stroke-width="3" stroke-linejoin="round"/><path d="M10 17l17 10 17-10M27 27v20" fill="none" stroke="#0e0e0e" stroke-width="3" stroke-linejoin="round"/>',
+  gd:'<circle cx="21" cy="22" r="12" fill="none" stroke="#2b59ff" stroke-width="3"/><rect x="25" y="26" width="20" height="20" rx="4" fill="none" stroke="#0e0e0e" stroke-width="3"/>'
+};
+const comp=[
+  ['ux','UI/UX Design & Prototyping','Proficient in translating user requirements into wireframes, interactive prototypes, and high-fidelity interfaces utilizing Figma.'],
+  ['d3','3D Modeling & Animation','Capable of designing 3D assets and environments using Blender to support interactive media and animation projects.'],
+  ['gd','Digital Media & Graphic Design','Experienced in visual storytelling, digital asset creation, and photo editing leveraging Adobe Photoshop, Lightroom, and Canva.']
+];
+$('#cards').innerHTML=comp.map(c=>`<div class="cc tilt"><svg viewBox="0 0 54 54" aria-hidden="true">${ico[c[0]]}</svg><h3>${c[1]}</h3><p>${c[2]}</p></div>`).join('');
+
+/* lightbox */
+const lb=$('#lb');let lg=[],li=0;
+const showLb=()=>{$('#lbImg').src=lg[li][0];$('#lbImg').alt=lg[li][1];$('#lbCap').textContent=lg[li][1]+'  ·  '+(li+1)+' / '+lg.length;$('#lbP').hidden=$('#lbN').hidden=lg.length<2};
+const openLb=(g,i)=>{lg=g;li=i;showLb();try{lb.showModal()}catch(e){lb.setAttribute('open','')}};
+$('#lbX').addEventListener('click',()=>lb.close());
+$('#lbP').addEventListener('click',()=>{li=(li-1+lg.length)%lg.length;showLb()});
+$('#lbN').addEventListener('click',()=>{li=(li+1)%lg.length;showLb()});
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('lbw'))lb.close()});
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')$('#lbP').click();if(e.key==='ArrowRight')$('#lbN').click()});
+
+/* fyp gallery + accordion */
+const fyp=[['img/fyp-3.webp','The Virtual Masjid Ulul Albab VR scene'],['img/fyp-1.webp','Modelling the mosque in Blender'],['img/fyp-2.webp','Building the VR menu in Unity']];
+$('#thumbs').innerHTML=fyp.map((f,i)=>`<button type="button" class="${i?'':'on'}" data-i="${i}" aria-label="Show: ${f[1]}"><img src="${f[0]}" alt=""></button>`).join('');
+let fi=0;
+const showF=i=>{fi=i;const im=$('#stageImg');im.style.opacity=0;setTimeout(()=>{im.src=fyp[i][0];im.alt=fyp[i][1];im.style.opacity=1},160);$$('#thumbs button').forEach((b,j)=>b.classList.toggle('on',j===i))};
+$$('#thumbs button').forEach(b=>b.addEventListener('click',()=>showF(+b.dataset.i)));
+$('#stage').addEventListener('click',()=>openLb(fyp,fi));
+const fsk=[['3D Modelling','Creating historically accurate and highly detailed architectural models, optimized for real-time Virtual Reality performance.'],['3D Animation','Animating environmental elements and interactive components to create an immersive and lively virtual heritage experience.'],['Development','Integrating 3D assets into Unity and scripting user interactions using C# to build a fully functional VR application.']];
+$('#acc').innerHTML=fsk.map((s,i)=>`<button type="button" aria-expanded="${i===0}">${s[0]}<b>+</b></button><div class="pane"><div><p>${s[1]}</p></div></div>`).join('');
+$$('#acc button').forEach(b=>b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')==='true';$$('#acc button').forEach(x=>x.setAttribute('aria-expanded','false'));b.setAttribute('aria-expanded',String(!o))}));
+
+/* app preview video */
+const vidEl=$('#vidEl'),vid=$('#vid');
+$('#playBtn').addEventListener('click',()=>{vid.classList.add('on');vidEl.controls=true;const pr=vidEl.play();if(pr&&pr.catch)pr.catch(()=>{})});
+vidEl.addEventListener('ended',()=>{vid.classList.remove('on');vidEl.controls=false;vidEl.load()});
+$('#appicon').addEventListener('click',()=>openLb([['img/app-logo.webp','Virtual Masjid Ulul Albab app logo']],0));
+
+/* work list */
+const work=[
+  {t:'Photography',p:['My photography skills were developed since high school. I am still a freelance photographer, taking various types of photo shoots, including outdoor, indoor, wedding and more.'],tools:[['Camera skills'],['Adobe Lightroom']],imgs:[['photo-1','Family portrait at a brick archway'],['photo-2','Convocation portrait with balloons'],['photo-3','Outdoor portrait under a concrete overpass'],['photo-4','Golden-hour selfie portrait of three friends']]},
+  {t:'3D modelling & animation',p:['Passionate 3D generalist focused on modeling and animation.'],pts:['Modeling: crafting clean, detailed, and optimized 3D assets for various media.','Animation: bringing static models to life with a focus on timing, weight, and fluid movement.','Continuous learner: leveraging structured workshop training to constantly refine my craft and adapt to new creative challenges.'],tools:[['Blender','Open-source 3D application. Application of choice.'],['Autodesk Maya','Proprietary 3D software. Familiar with application.']],imgs:[['3d-2','Animated character walking through a courtyard'],['3d-4','Rigged character model in T-pose'],['3d-5','Convenience store environment model'],['3d-1','Terrain and water scene in Autodesk Maya'],['3d-3','Hard-surface modelling in Maya']]},
+  {t:'Video editing',p:['Transforming raw footage into compelling visual narratives. My approach to video editing focuses on rhythm, pacing, and intentional continuity to keep audiences engaged. Utilizing industry-standard post-production workflows, I manage the editing process from the initial rough cut to final delivery, ensuring every transition and sound cue elevates the story.'],tools:[['DaVinci Resolve','Industry-standard post-production and video editing suite. Application of choice for cutting, audio syncing, and color grading.']],imgs:[['video-1','Editing timeline in DaVinci Resolve']]},
+  {t:'Graphic design',p:['Transforming ideas into eye-catching and creative graphic designs. I started developing these skills back in high school during the pandemic, and have been passionate about visual communication ever since.'],tools:[['Adobe Photoshop','Industry-standard raster graphics editor. My application of choice for photo manipulation, digital compositing, and detailed visual asset creation.'],['Canva','Versatile web-based design platform. Ideal for rapid prototyping, layout design, and creating engaging social media and marketing graphics.']],imgs:[['design-3','Sidang Redaksi recruitment poster'],['design-5','Program Hari Multimedia event banner'],['design-1','Poem layout designed in Photoshop'],['design-2','Mosque elevation drawing laid out in Canva'],['design-4','Printed committee member board']]},
+  {t:'Development',p:['Whether development coding or web coding, I\'m qualified to do so. Adaptable developer focused on interactive applications and clean web design.'],pts:['Interactive development: building immersive experiences and functional mechanics using Unity and C#.','UI/UX & web: designing intuitive interfaces in Figma and translating them into responsive layouts using HTML and CSS.','Problem solving: comfortable navigating different programming environments and eager to adapt to new technical challenges.'],tools:[['Unity 3D','Leading cross-platform development engine. My primary environment for building interactive 3D experiences, simulations, and game mechanics.'],['C#','Versatile, object-oriented programming language. My core scripting language for robust logic and interactive systems within Unity.'],['Figma','Collaborative UI/UX design platform. Essential for wireframing, interactive prototypes, and clean user interfaces before writing any code.'],['HTML/CSS','The foundational building blocks of the web. Used to structure and style responsive, accessible, and visually appealing web pages.']],imgs:[['dev-1','Mobile app screens designed in Figma'],['dev-2','Game menu built in Unity'],['dev-3','Heritage app menu in Unity'],['dev-5','Career web page built with HTML and CSS'],['dev-4','Code in the editor']]}
+];
+const groups=work.map(w=>w.imgs.map(i=>['img/'+i[0]+'.webp',i[1]]));
+$('#list').innerHTML=work.map((w,k)=>`<div class="item"><button class="row" type="button" aria-expanded="${k===0}" data-k="${k}"><h3>${w.t}</h3><small>${w.imgs.length} ${w.imgs.length>1?'pieces':'piece'}</small><span class="pl">+</span></button><div class="body"><div><div class="inner"><div>${w.p.map(x=>`<p>${x}</p>`).join('')}${w.pts?`<ul>${w.pts.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}<div class="tools">${w.tools.map(t=>`<span ${t[1]?`data-tip="${t[1]}"`:''}>${t[0]}</span>`).join('')}</div></div><div><div class="strip">${groups[k].map((g,j)=>`<button class="shot" type="button" data-g="${k}" data-j="${j}" aria-label="Enlarge: ${g[1]}"><img src="${g[0]}" alt="${g[1]}"></button>`).join('')}</div>${groups[k].length>1?`<div class="sn"><button type="button" data-d="-1" aria-label="Previous images">‹</button><button type="button" data-d="1" aria-label="Next images">›</button></div>`:''}</div></div></div></div></div>`).join('');
+$$('.row').forEach(r=>r.addEventListener('click',()=>{const o=r.getAttribute('aria-expanded')==='true';r.setAttribute('aria-expanded',String(!o))}));
+$$('.sn button').forEach(b=>b.addEventListener('click',()=>{const s=b.closest('.inner').querySelector('.strip');s.scrollBy({left:+b.dataset.d*s.clientWidth*.8,behavior:'smooth'})}));
+$$('.shot').forEach(b=>b.addEventListener('click',()=>openLb(groups[+b.dataset.g],+b.dataset.j)));
+
+/* hover preview on work rows */
+const peek=$('#peek'),peekImg=$('#peekImg');
+if(fine)$$('.row').forEach(r=>{
+  r.addEventListener('mouseenter',()=>{peekImg.src=groups[+r.dataset.k][0][0];peek.classList.add('on')});
+  r.addEventListener('mouseleave',()=>peek.classList.remove('on'));
+});
+
+/* skills */
+const skills=[
+  ['Figma','Intermediate','Design & Media'],['Adobe Photoshop','Intermediate','Design & Media'],['Adobe Lightroom','Intermediate','Design & Media'],['Canva','Intermediate','Design & Media'],['Blender','Intermediate','Design & Media'],['Camera skills','Intermediate','Design & Media'],
+  ['HTML','Intermediate','Development & Software'],['Java','Intermediate','Development & Software'],['Python','Intermediate','Development & Software'],['C++','Intermediate','Development & Software'],['Unity','Intermediate','Development & Software'],['AI tools','Intermediate','Development & Software'],
+  ['Malay','Native, fluent','Language'],['English','Fluent','Language'],['Japanese','Beginner','Language'],
+  ['Effective Communication','Developed','Soft Skills'],['Leadership','Developed','Soft Skills'],['Project Management','Developed','Soft Skills'],['Teamwork & Volunteering','Developed','Soft Skills']
+];
+const cats=['All','Design & Media','Development & Software','Language','Soft Skills'];
+$('#tabs').innerHTML=cats.map((c,i)=>`<button type="button" role="tab" class="${i?'':'on'}" aria-selected="${!i}" data-c="${c}">${c}</button>`).join('');
+const lvl=t=>/Native/.test(t)?5:/Fluent/.test(t)?4:/Developed/.test(t)?3:/Intermediate/.test(t)?2:1;
+$('#sk').innerHTML=skills.map(s=>`<div data-c="${s[2]}" class="l${lvl(s[1])}"><b>${s[0]}</b><span class="lv l${lvl(s[1])}">${s[1]}</span></div>`).join('');
+$$('#tabs button').forEach(b=>b.addEventListener('click',()=>{
+  $$('#tabs button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',String(x===b))});
+  let n=0;
+  $$('#sk div').forEach(d=>{const show=b.dataset.c==='All'||d.dataset.c===b.dataset.c;d.classList.toggle('out',!show);d.classList.remove('pop');if(show){void d.offsetWidth;d.style.animationDelay=(n++%10)*35+'ms';d.classList.add('pop')}});
+}));
+
+/* journey */
+const steps=[
+  {w:'High school',t:'Where it started',d:'Began photography, then graphic design during the pandemic.'},
+  {w:'Ongoing',t:'Freelance photographer',d:'Outdoor, indoor and wedding photo shoots.'},
+  {w:'University',t:'IT (Media Informative), UniSZA',d:'UI/UX design, 3D modelling and animation, multimedia production and development.'},
+  {w:'2026',t:'Silver Medal, Final Year Showcase',d:'Faculty of Informatics and Computing, for Virtual Masjid Ulul Albab.'},
+  {w:'Next',t:'Internship',d:'UI/UX design and digital media. Your team, maybe?',now:1}
+];
+$('#steps').innerHTML=steps.map(s=>`<li class="${s.now?'now':''}"><div class="w">${s.w}</div><h3>${s.t}</h3><p>${s.d}</p></li>`).join('');
+
+/* menu */
+const setMenu=o=>{document.body.classList.toggle('menu',o);$('#menuBtn').setAttribute('aria-expanded',String(o));$('#menuBtn').setAttribute('aria-label',o?'Close menu':'Open menu')};
+$('#menuBtn').addEventListener('click',()=>setMenu(!document.body.classList.contains('menu')));
+$$('#menu a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+
+/* nav + back to top on scroll */
+const onScroll=()=>{const y=scrollY;$('#nav').classList.toggle('solid',y>$('#home').offsetHeight-80);$('#top').classList.toggle('on',y>900)};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+$('#top').addEventListener('click',()=>scrollTo({top:0,behavior:calm?'auto':'smooth'}));
+
+/* copy email */
+const mag=$('#mag');
+mag.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText($('#mail').textContent);mag.innerHTML='Copied!'}
+  catch(e){mag.innerHTML='Email is<br>on the left'}
+  setTimeout(()=>mag.innerHTML='Copy my<br>email',1800);
+});
+
+/* counters */
+const countUp=el=>{const n=+el.dataset.n,t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/1200);el.textContent=Math.round(n*(1-(1-p)**3));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+if(!calm&&'IntersectionObserver'in window){const sio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){$$('#stats b[data-n]').forEach(countUp);sio.disconnect()}}),{threshold:.5});sio.observe($('#stats'))}
+
+/* motion: cursor, magnetic, tilt, parallax */
+if(fine&&!calm){
+  const cur=$('#cur'),ring=$('#ring');let mx=-99,my=-99,rx=-99,ry=-99;
+  addEventListener('mousemove',e=>{document.body.classList.add('moved');mx=e.clientX;my=e.clientY;cur.style.transform=`translate(${mx}px,${my}px)`;peek.style.transform=`translate(${mx+170}px,${my}px)`});
+  const loop=()=>{rx+=(mx-rx)*.18;ry+=(my-ry)*.18;ring.style.transform=`translate(${rx}px,${ry}px)`;requestAnimationFrame(loop)};loop();
+  document.addEventListener('mouseover',e=>{const s=e.target.closest('.shot,.stage');const a=e.target.closest('a,button');ring.classList.toggle('big',!!s);ring.textContent=s?'View':'';ring.style.scale=a&&!s?'1.5':'1'});
+  $$('.btn,.mag,#menuBtn').forEach(b=>{
+    b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.translate=`${(e.clientX-r.left-r.width/2)*.25}px ${(e.clientY-r.top-r.height/2)*.35}px`});
+    b.addEventListener('mouseleave',()=>b.style.translate='');
+  });
+  $$('.tilt').forEach(c=>{
+    c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(700px) rotateY(${x*10}deg) rotateX(${-y*10}deg)`});
+    c.addEventListener('mouseleave',()=>c.style.transform='');
+  });
+  const me=$('#me'),hero=$('#home'),gh=$('.ghost');
+  hero.addEventListener('mousemove',e=>{if(innerWidth<=860)return;const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;me.style.transform=`translate(${x*-22}px,${y*-12}px)`;gh.style.transform=`translateX(${x*50}px)`});
+}
+
+/* interface sounds (Web Audio, no files) */
+let ac=null,sOn=true;
+try{sOn=localStorage.getItem('dq-sound')!=='off'}catch(e){}
+const sBtn=$('#snd'),sTxt=$('#sndTxt');
+const showS=()=>{sBtn.classList.toggle('on',sOn);sBtn.setAttribute('aria-pressed',String(sOn));sTxt.textContent=sOn?'Sound on':'Sound off';sBtn.setAttribute('aria-label',sOn?'Turn interface sounds off':'Turn interface sounds on')};
+showS();
+const ctx=()=>{if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;ac=new A()}if(ac.state==='suspended')ac.resume().catch(()=>{});return ac};
+const tone=(f1,f2,dur,vol,type='sine',delay=0)=>{const c=ac;if(!c||c.state!=='running')return;const t=c.currentTime+delay,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+dur);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(c.destination);o.start(t);o.stop(t+dur+.02)};
+const sfx={
+  hover:()=>tone(2200,1900,.04,.025),
+  click:()=>tone(620,300,.09,.09),
+  open:()=>{tone(520,520,.08,.06);tone(780,780,.12,.05,'sine',.07)},
+  close:()=>{tone(700,700,.07,.05);tone(470,470,.1,.045,'sine',.06)},
+  tab:()=>tone(900,1100,.06,.05,'triangle'),
+  img:()=>{tone(400,900,.18,.05,'sine')},
+  done:()=>{tone(660,660,.1,.06);tone(990,990,.18,.06,'sine',.09)},
+  on:()=>{tone(500,500,.07,.06);tone(750,750,.07,.06,'sine',.07);tone(1000,1000,.12,.06,'sine',.14)}
+};
+const play=k=>{if(sOn&&ac&&ac.state==='running')sfx[k]()};
+document.addEventListener('pointerdown',()=>{if(sOn)ctx()},{capture:true});
+sBtn.addEventListener('click',()=>{sOn=!sOn;try{localStorage.setItem('dq-sound',sOn?'on':'off')}catch(e){}showS();if(sOn){ctx();setTimeout(()=>play('on'),40)}});
+document.addEventListener('click',e=>{
+  const t=e.target.closest('a,button,[role=tab]');if(!t||t===sBtn)return;
+  if(t.matches('.row,#acc button')){play(t.getAttribute('aria-expanded')==='true'?'open':'close');return}
+  if(t.matches('#tabs button,#thumbs button'))return play('tab');
+  if(t.matches('.shot,.stage,#appicon'))return play('img');
+  if(t.matches('#mag'))return play('done');
+  if(t.matches('#menuBtn'))return play(document.body.classList.contains('menu')?'open':'close');
+  play('click');
+});
+if(fine){let last=0,lastEl=null;document.addEventListener('mouseover',e=>{const t=e.target.closest('a,button,.cc,.sk div,.track span,.steps li');if(!t||t===lastEl)return;lastEl=t;const n=performance.now();if(n-last<70)return;last=n;play('hover')});document.addEventListener('mouseout',e=>{if(!e.relatedTarget||!lastEl||!lastEl.contains(e.relatedTarget))lastEl=null})}
+
+/* preloader: real image loading progress */
+const imgs=[...new Set($$('img').map(i=>i.getAttribute('src')).filter(Boolean))];
+let done=0,shown=0;const tot=imgs.length;
+const ready=()=>{if(document.body.classList.contains('ready'))return;$('#pct').textContent=100;$('#pbar').style.width='100%';setTimeout(()=>document.body.classList.add('ready'),250)};
+const tick=()=>{const p=Math.round(done/tot*100);if(p>shown){shown=p;$('#pct').textContent=p;$('#pbar').style.width=p+'%'}if(done>=tot)setTimeout(ready,300)};
+if(calm||!tot){document.body.classList.add('ready')}else{
+  imgs.forEach(src=>{const im=new Image();im.onload=im.onerror=()=>{done++;tick()};im.src=src});
+  setTimeout(ready,4500);
+}
+}
+</script>
+</body>
+</html>
