@@ -10,7 +10,9 @@
 <style>
 :root{--mqh:100px;color-scheme:light;--or:#2b59ff;--or2:#22b8ff;--deep:#0a1a78;--grad:linear-gradient(120deg,#2b59ff,#22b8ff);--ink:#0e0e0e;--paper:#fff;--grey:#f3f1ee;--mute:#6a6763;--line:#e6e2dd}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:70px;background:var(--paper)}
+html{scroll-behavior:smooth;scroll-snap-type:y proximity;background:var(--paper)}
+.hero,.band{scroll-snap-align:start}
+footer{scroll-snap-align:end}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{margin:0;font-weight:400;line-height:.95}
 .disp{font-family:Anton,"Arial Narrow",Impact,sans-serif;text-transform:uppercase;letter-spacing:.005em}
@@ -21,6 +23,7 @@ img{max-width:100%}
 button{font:inherit;color:inherit}
 .band{padding-block:clamp(56px,8vw,120px);padding-inline:max(4vw,16px);min-height:100svh;display:flex;flex-direction:column;justify-content:center}
 .band>*{width:100%}
+@media(max-width:860px){.band{padding-top:max(104px,clamp(56px,8vw,120px))}}
 .wrap{max-width:1280px;margin:auto}
 .tag{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;margin-bottom:18px}
 .tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--or)}
