@@ -743,6 +743,7 @@ const sfx={
   img:()=>{tone(400,900,.18,.05,'sine')},
   card:()=>{tone(260,620,.11,.05,'triangle');tone(900,500,.08,.03,'sine',.05)},
   done:()=>{tone(660,660,.1,.06);tone(990,990,.18,.06,'sine',.09)},
+  intro:()=>{tone(180,720,.7,.035,'sine');tone(523,523,.55,.045,'sine',.32);tone(659,659,.55,.04,'sine',.4);tone(784,784,.6,.04,'sine',.48);tone(1047,1047,.9,.035,'sine',.58);tone(1568,1568,.5,.012,'triangle',.62)},
   on:()=>{tone(500,500,.07,.06);tone(750,750,.07,.06,'sine',.07);tone(1000,1000,.12,.06,'sine',.14)}
 };
 const play=k=>{if(sOn&&ac&&ac.state==='running')sfx[k]()};
@@ -760,12 +761,21 @@ document.addEventListener('click',e=>{
 });
 if(fine){let last=0,lastEl=null;document.addEventListener('mouseover',e=>{const t=e.target.closest('a,button,.cc,.sk div,.track span,.steps li');if(!t||t===lastEl)return;lastEl=t;const n=performance.now();if(n-last<70)return;last=n;play('hover')});document.addEventListener('mouseout',e=>{if(!e.relatedTarget||!lastEl||!lastEl.contains(e.relatedTarget))lastEl=null})}
 
+/* intro sound when the page finishes loading.
+   Browsers only allow sound after the visitor interacts, so if it is blocked
+   it plays on their first click or key press within 10 seconds instead. */
+let introDone=false,introUntil=0;
+const intro=()=>{if(introDone||!sOn)return;ctx();setTimeout(()=>{if(introDone)return;if(ac&&ac.state==='running'){introDone=true;sfx.intro()}else introUntil=performance.now()+10000},60)};
+const introLate=e=>{if(introDone||!sOn||performance.now()>introUntil||(e.target.closest&&e.target.closest('#snd')))return;ctx();setTimeout(()=>{if(!introDone&&ac&&ac.state==='running'){introDone=true;sfx.intro()}},30)};
+document.addEventListener('pointerdown',introLate,{capture:true});
+document.addEventListener('keydown',introLate,{capture:true});
+
 /* preloader: real image loading progress */
 const imgs=[...new Set($$('img').map(i=>i.getAttribute('src')).filter(Boolean))];
 let done=0,shown=0;const tot=imgs.length;
-const ready=()=>{if(document.body.classList.contains('ready'))return;$('#pct').textContent=100;$('#pbar').style.width='100%';setTimeout(()=>document.body.classList.add('ready'),250)};
+const ready=()=>{if(document.body.classList.contains('ready'))return;$('#pct').textContent=100;$('#pbar').style.width='100%';setTimeout(()=>{document.body.classList.add('ready');intro()},250)};
 const tick=()=>{const p=Math.round(done/tot*100);if(p>shown){shown=p;$('#pct').textContent=p;$('#pbar').style.width=p+'%'}if(done>=tot)setTimeout(ready,300)};
-if(calm||!tot){document.body.classList.add('ready')}else{
+if(calm||!tot){document.body.classList.add('ready');intro()}else{
   imgs.forEach(src=>{const im=new Image();im.onload=im.onerror=()=>{done++;tick()};im.src=src});
   setTimeout(ready,4500);
 }
