@@ -146,7 +146,7 @@ body.ready .name h1 span,body.ready .anim{animation-play-state:running}
 .deckwrap{position:relative;padding:0 30px 0 0;width:min(100%,calc((100svh - 230px)*.8 + 30px));justify-self:end}
 .deck{position:relative;aspect-ratio:4/5;outline:none;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .deck:focus-visible{box-shadow:0 0 0 3px var(--or);border-radius:24px}
-.card{position:absolute;inset:0;margin:0;border-radius:24px;overflow:hidden;background:var(--grey);box-shadow:0 18px 44px #0a1a7830;transform-origin:50% 90%;transition:transform .55s cubic-bezier(.2,.8,.2,1),box-shadow .3s,filter .4s;cursor:grab;will-change:transform}
+.card{position:absolute;inset:0;margin:0;border-radius:24px;overflow:hidden;background:var(--grey);box-shadow:0 18px 44px #0a1a7830;transform-origin:50% 90%;transition:transform .55s cubic-bezier(.2,.8,.2,1),box-shadow .3s,filter .4s,opacity .4s;cursor:grab;will-change:transform}
 .card img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .card figcaption{position:absolute;left:14px;bottom:14px;background:#fff;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s}
 .card.top figcaption{opacity:1;transform:none}
@@ -425,9 +425,12 @@ dialog .nx{right:12px;top:calc(50% - 25px)}
         <div class="deck" id="deck" tabindex="0" role="group" aria-roledescription="card stack" aria-label="Photos of me. Drag, swipe or use the arrow keys to flip through">
           <figure class="card"><img src="img/me-1.webp" alt="Danny Qusyairy standing by a lake with mountains behind" draggable="false"><figcaption>That's me</figcaption></figure>
           <figure class="card"><img src="img/me-2.webp" alt="Danny Qusyairy taking a mirror photo with a Canon camera" draggable="false"><figcaption>Behind the lens</figcaption></figure>
+          <figure class="card"><img src="img/me-4.webp" alt="Danny Qusyairy photographing a street decorated with red lanterns" draggable="false"><figcaption>Out shooting the streets</figcaption></figure>
+          <figure class="card"><img src="img/me-5.webp" alt="Danny Qusyairy in a suit beside the Virtual Masjid Ulul Albab poster and Meta Quest headset at the showcase booth" draggable="false"><figcaption>My FYP booth</figcaption></figure>
           <figure class="card"><img src="img/me-3.webp" alt="Danny Qusyairy wearing a silver medal at the Final Year Showcase" draggable="false"><figcaption>Silver medal · FYP Showcase 2026</figcaption></figure>
+          <figure class="card"><img src="img/me-6.webp" alt="Danny Qusyairy posing with a towel wrapped on the head at a cinema-themed Stellar Night photo backdrop" draggable="false"><figcaption>Stellar Night, just for fun</figcaption></figure>
         </div>
-        <div class="dkbar"><button type="button" id="dkPrev" aria-label="Previous photo">‹</button><span id="dkN" aria-live="polite">1 / 3</span><button type="button" id="dkNext" aria-label="Next photo">›</button><small>Drag or swipe the cards</small></div>
+        <div class="dkbar"><button type="button" id="dkPrev" aria-label="Previous photo">‹</button><span id="dkN" aria-live="polite">1 / 6</span><button type="button" id="dkNext" aria-label="Next photo">›</button><small>Drag or swipe the cards</small></div>
       </div>
     </div>
     <div class="stats" id="stats">
@@ -668,8 +671,8 @@ dc.addEventListener('click',()=>{
 (()=>{
   const deck=$('#deck');if(!deck)return;
   let cards=[...deck.querySelectorAll('.card')];const n=cards.length,num=$('#dkN');
-  const fan=d=>{const side=Math.round(d)%2?-1:1;return `translate(${d*16}px,${d*-8}px) rotate(${d?side*(3+d*2):0}deg) scale(${1-d*.045})`};
-  const lay=()=>{cards.forEach((c,d)=>{c.style.zIndex=n-d;c.style.transform=fan(d);c.classList.toggle('top',d===0);c.setAttribute('aria-hidden',d?'true':'false')});
+  const fan=d=>{d=Math.min(d,3);const side=Math.round(d)%2?-1:1;return `translate(${d*16}px,${d*-8}px) rotate(${d?side*(3+d*2):0}deg) scale(${1-d*.045})`};
+  const lay=()=>{cards.forEach((c,d)=>{c.style.zIndex=n-d;c.style.transform=fan(d);c.style.opacity=d>3?0:1;c.classList.toggle('top',d===0);c.setAttribute('aria-hidden',d?'true':'false')});
     num.textContent=`${(order%n)+1} / ${n}`};
   let order=0;
   const next=(dir=1)=>{
